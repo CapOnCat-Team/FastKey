@@ -1,0 +1,45 @@
+
+running 1 test
+skip: больоше -> большое
+skip: домй -> домой
+skip: отет -> ответ
+skip: снора -> снова
+skip: отличня -> отличная
+skip: поогода -> погода
+skip: откыть -> открыть
+skip: авроматический -> автоматический
+skip: сиправлениие -> исправление
+skip: врмя -> время
+skip: орень -> очень
+skip: нжно -> нужно
+skip: можеет -> может
+skip: втрой -> второй
+skip: примрр -> пример
+skip: ноый -> новый
+skip: огррод -> город
+skip: номре -> номер
+skip: мурыка -> музыка
+skip: wold -> world
+skip: ttanks -> thanks
+skip: oten -> often
+skip: meeing -> meeting
+skip: emtil -> email
+skip: sstem -> system
+skip: uplod -> upload
+skip: uptate -> update
+skip: spelting -> spelling
+skip: rerror -> error
+skip: shool -> school
+skip: quitk -> quick
+skip: recive -> receive
+skip: thrd -> third
+skip: nett -> next
+skip: ohmme -> home
+skip: tite -> time
+skip: fnish -> finish
+skip: stnd -> send
+errors=201 correct=163 wrong=0 abstained=38 controls=234 false=0
+test correct::evaluation::quality ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 1.97s
+

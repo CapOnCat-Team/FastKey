@@ -1,0 +1,29 @@
+
+running 1 test
+skip повера -> проверка
+skip хрошй -> хороший
+skip вчеерм -> вечером
+skip рссказаь -> рассказать
+skip порблеа -> проблема
+skip занчт -> значит
+skip нстоящй -> настоящий
+skip уитеь -> учитель
+skip пекраснй -> прекрасный
+skip впроос -> вопрос
+skip плоучаь -> получать
+skip пмощщь -> помощь
+skip ндея -> неделя
+skip пэтоу -> поэтому
+skip мниуа -> минута
+skip мгазн -> магазин
+skip тварщ -> товарищ
+skip ионга -> иногда
+skip сазаь -> сказать
+edits=2 total=77 correct=58 wrong=0 changed_controls=0
+skip рсскаазаь -> рассказать
+skip пекрааснй -> прекрасный
+edits=3 total=23 correct=21 wrong=0 changed_controls=0
+test correct::evaluation::multiple_errors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 27 filtered out; finished in 1.79s
+

@@ -1,0 +1,20 @@
+
+running 1 test
+skip найт -> найти
+skip сделае -> сделаем
+skip ейчас -> сейчас
+skip должн -> должны
+skip даайте -> давайте
+skip чера -> вчера
+skip важн -> важно
+skip ребёнк -> ребёнок
+skip гоова -> готова
+skip набра -> набора
+skip бквы -> буквы
+skip ажал -> нажал
+repeat=false total=107 correct=95 wrong=0 controls=118 false=0
+repeat=true total=118 correct=118 wrong=0 controls=118 false=0
+test correct::evaluation::russian_keys ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.22s
+

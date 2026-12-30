@@ -1,0 +1,55 @@
+
+running 1 test
+skip сарый -> старый
+skip найт -> найти
+skip сделае -> сделаем
+skip елает -> делает
+skip нкогда -> никогда
+skip нзад -> назад
+skip наего -> нашего
+skip додь -> дождь
+skip грода -> города
+skip вечеро -> вечером
+skip понл -> понял
+skip нмного -> немного
+skip ейчас -> сейчас
+skip каждй -> каждый
+skip пчти -> почти
+skip ниего -> ничего
+skip свсем -> совсем
+skip посл -> после
+skip росто -> просто
+skip должн -> должны
+skip врея -> время
+skip приодите -> приходите
+wrong даайте -> дайте  expected давайте
+skip прмер -> пример
+skip отличнй -> отличный
+skip домй -> домой
+skip чера -> вчера
+skip начао -> начало
+skip рсский -> русский
+skip важн -> важно
+skip ребёнк -> ребёнок
+skip гоова -> готова
+skip интерет -> интернет
+skip написаь -> написать
+skip кнока -> кнопка
+skip набра -> набора
+skip пропск -> пропуск
+skip лово -> слово
+skip второ -> второй
+skip бквы -> буквы
+skip ажал -> нажал
+skip проблеа -> проблема
+skip работае -> работает
+skip роверка -> проверка
+skip омер -> номер
+skip скрость -> скорость
+skip пмять -> память
+repeat=false total=107 correct=60 wrong=1 controls=118 false=0
+repeat=true total=118 correct=118 wrong=0 controls=118 false=0
+test correct::evaluation::russian_keys ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 1.55s
+

@@ -1,0 +1,27 @@
+
+running 1 test
+skip: отет -> ответ
+skip: снора -> снова
+skip: орень -> очень
+skip: примрр -> пример
+skip: мурыка -> музыка
+skip: wold -> world
+skip: ttanks -> thanks
+skip: oten -> often
+skip: emtil -> email
+skip: sstem -> system
+skip: uplod -> upload
+skip: uptate -> update
+skip: spelting -> spelling
+skip: rerror -> error
+skip: quitk -> quick
+skip: nett -> next
+skip: ohmme -> home
+skip: tite -> time
+skip: fnish -> finish
+skip: stnd -> send
+errors=201 correct=181 wrong=0 abstained=20 controls=234 false=0
+test correct::evaluation::quality ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 1.62s
+
