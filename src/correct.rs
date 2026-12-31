@@ -340,7 +340,35 @@ const TERMS_RU: &str = "автоисправление автозамена ав
     проверить написать прочитать ответить нравится понравилось понимаешь понимаете
     подскажите скажите расскажите напишите сделайте отправьте пришлите работать работаю
     работаем работаешь встречаемся встретимся договорились неделя следующий следующая
-    следующей сентября октября ноября декабря";
+    следующей сентября октября ноября декабря
+    вопрос вопроса ответ ответа музыка музыку пример примеры помощь помощи встреча
+    вечером хороший замечательный прекрасный настоящий путешествие
+    рассказывать рассказать получать проблема проблемы давайте давай найти ищу учитель
+    магазин покупки минута минуту поэтому иногда товарищ скорость набора буквы буква
+    нажал нажать печатать печатаю быстро аккуратно упражнение упражнения предложение";
+
+// Frequent technology words are often missing or rare in the general corpus.
+const TECH: &str = "клавиатура клавиатуру клавиатуре клавиатуры клавиатурой клавиатур клавиатурах
+    клавиша клавиши клавишу клавишами тренажёр тренажёра тренажёре тренажер тренажера тренажере
+    компьютер компьютера компьютере компьютерный ноутбук ноутбука ноутбуке монитор монитора
+    браузер браузера браузере сервер сервера сервере серверов сканер принтер драйвер драйвера драйверы
+    интерфейс интерфейса интерфейсе интернет интернета интернете смартфон смартфона смартфоне
+    скриншот скриншота скриншоты скриншотов скриншотом скриншотами скринкаст
+    мессенджер мессенджера мессенджере менеджер менеджера менеджмент маркетинг маркетинга
+    контент контента контентом дизайн дизайна дизайнер дизайнера блогер блогеры блогера
+    фидбек фидбэк дедлайн дедлайна дедлайны митинг митинга брифинг стартап стартапа стартапы
+    стриминг стример подкаст подкасты плейлист плейлиста аккаунт аккаунта аккаунте аккаунты
+    офлайн онлайн лайфхак лайфхаки геймпад геймплей геймер геймеры джойстик наушники
+    вайфай роутер роутера роутере хостинг хостинга домен домена плагин плагина плагины
+    апдейт апдейта бэкап бэкапа бэкенд фронтенд фреймворк фреймворка репозиторий репозитория
+    репозитории коммит коммиты коммита пушить релиз релиза дебаг дебаггер компилятор
+    программист программиста программисты программирование программирования программа
+    разработчик разработчика разработчики приложение приложения приложении раскладка раскладки
+    раскладку автозамена автозамены автоисправление исправление исправления переключение";
+
+fn tech(word: &str) -> bool {
+    TECH.split_ascii_whitespace().any(|w| w == word)
+}
 
 fn technical_typo(s: &str) -> Option<String> {
     let source: Vec<_> = s.chars().collect();
@@ -449,6 +477,7 @@ fn stray_key(s: &str, db: &impl Dictionary) -> Option<String> {
         let mut fixed = s.to_owned();
         fixed.replace_range(i..i + ch.len_utf8(), &key);
         if familiar(&fixed)
+            || (lang == Ru && tech(&fixed))
             || TERMS_RU.split_ascii_whitespace().any(|w| w == fixed)
             || Model::new(lang).frequency(&fixed) >= 65
             || db.known(lang, &fixed) == Some(true)
@@ -486,6 +515,7 @@ fn repeated_typo(s: &str) -> Option<&'static str> {
         } else if let Some(word) = WORDS
             .split_ascii_whitespace()
             .chain(TERMS_RU.split_ascii_whitespace())
+            .chain(TECH.split_ascii_whitespace())
             .find(|w| *w == candidate)
         {
             word
@@ -522,7 +552,7 @@ fn word_fix(
     {
         return Some((case_like(original, lower), None));
     }
-    if protected(&lower) || TERMS_RU.split_ascii_whitespace().any(|w| w == lower) {
+    if protected(&lower) || tech(&lower) || TERMS_RU.split_ascii_whitespace().any(|w| w == lower) {
         return None;
     }
     let letters = original.chars().filter(|c| c.is_alphabetic());
@@ -596,10 +626,17 @@ fn word_fix(
     {
         let frequency = Model::new(to).frequency(&swapped);
         let exact = familiar(&swapped)
+            || (to == Ru && tech(&swapped))
             || (len == 3 && !all_caps && known == Some(false) && frequency >= 90)
             || (len >= 4 && frequency >= 64);
         let typo = if opts.spelling && len >= 5 && !exact {
-            layout_typo(&swapped, to)
+            layout_typo(&swapped, to).or_else(|| {
+                if to == Ru {
+                    Model::new(Ru).technical(&swapped, true)
+                } else {
+                    None
+                }
+            })
         } else {
             None
         };
@@ -631,6 +668,7 @@ fn word_fix(
             }
             if from == Ru
                 && let Some(term) = technical_typo(&lower)
+                    .or_else(|| model.technical(&lower, false).map(str::to_owned))
             {
                 if term.starts_with(&lower) {
                     model.suggest(db, &lower, previous).unwrap_or(term)

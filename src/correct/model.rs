@@ -220,6 +220,84 @@ impl Model {
         self.id(s).map_or(0, |i| self.freq(i))
     }
 
+    pub(super) fn technical(&self, word: &str, swapped: bool) -> Option<&'static str> {
+        let n = word.chars().count();
+        if self.lang != Language::Ru || !(6..=21).contains(&n) || self.frequency(word) > 0 {
+            return None;
+        }
+        let input = self.encode(word)?;
+        let keys = Keyboard::new(self.alphabet, self.lang);
+        let mut best = i32::MAX;
+        let mut second = i32::MAX;
+        let mut result = None;
+        // Encode once on first use, outside the per-keystroke candidate loop.
+        type Entry = (&'static str, Vec<u8>);
+        static TERMS: std::sync::OnceLock<Vec<Entry>> = std::sync::OnceLock::new();
+        let terms = TERMS.get_or_init(|| {
+            super::TECH
+                .split_ascii_whitespace()
+                .chain(super::TERMS_RU.split_ascii_whitespace())
+                .collect::<std::collections::BTreeSet<_>>()
+                .into_iter()
+                .filter_map(|term| self.encode(term).map(|codes| (term, codes)))
+                .collect()
+        });
+        for &(term, ref candidate) in terms {
+            let m = candidate.len();
+            let limit = match n.min(m) {
+                10.. if !swapped => 3,
+                8.. => 2,
+                _ => 1,
+            };
+            if n.abs_diff(m) > limit {
+                continue;
+            }
+
+            let Some(cost) = distance(&input, candidate, &keys, limit) else {
+                continue;
+            };
+            // Outside the specialist vocabulary only handle two omissions.
+            // Leave substitutions and repeated letters to the general model.
+            if !super::tech(term)
+                && !(m >= 9
+                    && n + 2 == m
+                    && cost <= 2 * STEP + 40
+                    && input.last() == candidate.last())
+            {
+                continue;
+            }
+            // Require a shared stem for multiple edits, and preserve case endings
+            // when several forms of the same word are equally close.
+            if cost >= 2 * STEP
+                && input[..2] != candidate[..2]
+                && !(input[0] == candidate[0]
+                    && input.last() == candidate.last()
+                    && cost <= 2 * STEP + 40
+                    && m >= 9
+                    && n + 2 == m)
+            {
+                continue;
+            }
+            if cost >= 3 * STEP && (cost > 3 * STEP + 72 || input.last() != candidate.last()) {
+                continue;
+            }
+            let penalty = if input.last() == candidate.last() {
+                0
+            } else {
+                45
+            };
+            let score = cost + penalty;
+            if score < best {
+                second = best;
+                best = score;
+                result = Some(term);
+            } else {
+                second = second.min(score);
+            }
+        }
+        result.filter(|_| second - best >= 18)
+    }
+
     pub fn near_word(&self, a: &str, b: &str) -> bool {
         let (Some(a), Some(b)) = (self.encode(a), self.encode(b)) else {
             return false;

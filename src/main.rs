@@ -5,6 +5,7 @@ mod desktop;
 mod personal;
 mod spell;
 mod startup;
+mod trainer;
 mod tray;
 mod wave;
 mod worker;

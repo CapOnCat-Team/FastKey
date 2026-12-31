@@ -92,7 +92,10 @@ impl Target {
             {
                 return None;
             }
-            if class.contains("consolewindow") || class.contains("cascadia_hosting") {
+            if class == "fastkey.trainer"
+                || class.contains("consolewindow")
+                || class.contains("cascadia_hosting")
+            {
                 return None;
             }
             let thread = GetWindowThreadProcessId(info.hwndFocus, None);

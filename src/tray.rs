@@ -20,6 +20,7 @@ const TOGGLE: usize = 1;
 const SPELL: usize = 2;
 const LAYOUT: usize = 3;
 const SWITCH: usize = 4;
+const TRAIN: usize = 7;
 const HELP: usize = 5;
 const EXIT: usize = 6;
 const SPEED_FIRST: usize = 30;
@@ -232,6 +233,7 @@ impl Tray {
                     Ok(on) => item(check(on), STARTUP, "Запускать при входе в Windows")?,
                     Err(_) => item(MF_STRING, STARTUP, "Автозапуск недоступен…")?,
                 }
+                item(MF_STRING, TRAIN, "Тренажёр печати…")?;
                 item(MF_STRING, HELP, "Как пользоваться")?;
                 item(MF_STRING, EXIT, "Выйти")?;
                 let mut pt = POINT::default();
@@ -378,6 +380,12 @@ impl Tray {
                                     &format!("Не удалось изменить автозапуск FastKey.\n\n{error}"),
                                     MB_ICONWARNING,
                                 );
+                            }
+                            continue;
+                        }
+                        TRAIN => {
+                            if let Err(e) = crate::trainer::open() {
+                                message(&format!("Не удалось открыть тренажёр. {e}"), MB_ICONERROR);
                             }
                             continue;
                         }
